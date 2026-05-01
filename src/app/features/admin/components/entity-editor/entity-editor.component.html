@@ -1,0 +1,53 @@
+<form class="editor-panel" [formGroup]="form" (ngSubmit)="save.emit()">
+  <div class="panel-heading">
+    <h2>{{ editing ? 'Edit' : 'New' }} {{ entity.singular }}</h2>
+    @if (editing) {
+      <button type="button" class="text-action" (click)="cancelEdit.emit()">Cancel</button>
+    }
+  </div>
+
+  <div class="field-grid">
+    @for (field of entity.fields; track field.key) {
+      <label [class.wide]="field.type === 'textarea' || field.type === 'multiselect'">
+        <span>{{ field.label }}</span>
+
+        @switch (field.type) {
+          @case ('textarea') {
+            <textarea rows="4" [formControlName]="field.key"></textarea>
+          }
+          @case ('select') {
+            <select [formControlName]="field.key">
+              <option value="">None</option>
+              @for (option of optionsFor(field); track option.id) {
+                <option [value]="option.id">{{ optionLabel(option, field) }}</option>
+              }
+            </select>
+          }
+          @case ('multiselect') {
+            <select multiple [formControlName]="field.key">
+              @for (option of optionsFor(field); track option.id) {
+                <option [value]="option.id">{{ optionLabel(option, field) }}</option>
+              }
+            </select>
+          }
+          @default {
+            <input
+              [type]="inputType(field)"
+              [formControlName]="field.key"
+              [attr.step]="field.step ?? null"
+              [attr.min]="field.type === 'number' ? 0 : null"
+            />
+          }
+        }
+
+        @if (invalid(field.key)) {
+          <small>{{ field.label }} is invalid.</small>
+        }
+      </label>
+    }
+  </div>
+
+  <button type="submit" class="primary-action" [disabled]="saving">
+    {{ saving ? 'Saving...' : editing ? 'Save changes' : 'Create ' + entity.singular }}
+  </button>
+</form>

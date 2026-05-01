@@ -1,0 +1,38 @@
+<section class="table-panel">
+  <div class="panel-heading">
+    <h2>{{ recordsFor(entity).length }} records</h2>
+    @if (loading) {
+      <span class="status-pill">Loading</span>
+    }
+  </div>
+
+  @if (recordsFor(entity).length === 0) {
+    <div class="empty-state">No records found.</div>
+  } @else {
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            @for (column of entity.columns; track column) {
+              <th>{{ columnLabel(entity, column) }}</th>
+            }
+            <th class="actions-column">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of recordsFor(entity); track row.id) {
+            <tr [class.active-row]="editing?.id === row.id">
+              @for (column of entity.columns; track column) {
+                <td>{{ displayValue(entity, row, column) }}</td>
+              }
+              <td class="actions-cell">
+                <button type="button" class="table-action" (click)="edit.emit(row)">Edit</button>
+                <button type="button" class="danger-action" (click)="remove.emit(row)">Delete</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

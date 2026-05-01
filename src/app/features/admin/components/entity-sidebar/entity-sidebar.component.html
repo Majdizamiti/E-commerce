@@ -1,0 +1,23 @@
+<aside class="sidebar">
+  <div class="brand-row compact">
+    <span class="brand-mark">EDA</span>
+    <div>
+      <strong>Ecommerce Dashboard Admin</strong>
+      <span>API Admin</span>
+    </div>
+  </div>
+
+  <nav class="entity-nav" aria-label="Resources">
+    @for (entity of entities; track entity.key) {
+      <button type="button" [class.active]="selectedKey === entity.key" (click)="entitySelected.emit(entity.key)">
+        <span>{{ entity.title }}</span>
+        <span class="count">{{ recordsFor(entity).length }}</span>
+      </button>
+    }
+  </nav>
+
+  <div class="session-box">
+    <span>{{ email }}</span>
+    <button type="button" (click)="logout.emit()">Logout</button>
+  </div>
+</aside>

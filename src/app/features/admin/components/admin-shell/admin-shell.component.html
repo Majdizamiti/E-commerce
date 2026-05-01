@@ -1,0 +1,50 @@
+<div class="app-shell">
+  <app-entity-sidebar
+    [entities]="entities"
+    [selectedKey]="selectedKey"
+    [records]="records"
+    [email]="email"
+    (entitySelected)="entitySelected.emit($event)"
+    (logout)="logout.emit()"
+  />
+
+  <main class="workspace">
+    <header class="workspace-header">
+      <div>
+        <p class="eyebrow">http://localhost:8081/api/{{ selectedEntity.endpoint }}</p>
+        <h1>{{ selectedEntity.title }}</h1>
+      </div>
+
+      <button type="button" class="secondary-action" (click)="refresh.emit()" [disabled]="loading">Refresh</button>
+    </header>
+
+    @if (error) {
+      <p class="message error">{{ error }}</p>
+    }
+
+    @if (success) {
+      <p class="message success">{{ success }}</p>
+    }
+
+    <section class="content-grid">
+      <app-entity-editor
+        [entity]="selectedEntity"
+        [form]="entityForm"
+        [records]="records"
+        [editing]="editing"
+        [saving]="saving"
+        (save)="save.emit()"
+        (cancelEdit)="cancelEdit.emit()"
+      />
+
+      <app-entity-table
+        [entity]="selectedEntity"
+        [records]="records"
+        [editing]="editing"
+        [loading]="loading"
+        (edit)="editRecord.emit($event)"
+        (remove)="removeRecord.emit($event)"
+      />
+    </section>
+  </main>
+</div>

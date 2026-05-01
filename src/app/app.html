@@ -1,0 +1,32 @@
+@if (!auth.isAuthenticated()) {
+  <app-auth-page
+    [authForm]="authForm"
+    [authMode]="authMode()"
+    [loading]="authLoading()"
+    [error]="error()"
+    [success]="success()"
+    (authModeChange)="setAuthMode($event)"
+    (authenticate)="authenticate()"
+  />
+} @else {
+  <app-admin-shell
+    [entities]="entities"
+    [selectedKey]="selectedKey()"
+    [selectedEntity]="selectedEntity()"
+    [records]="records()"
+    [entityForm]="entityForm"
+    [editing]="editing()"
+    [loading]="loading()"
+    [saving]="saving()"
+    [error]="error()"
+    [success]="success()"
+    [email]="auth.session()?.email ?? ''"
+    (entitySelected)="selectEntity($event)"
+    (logout)="logout()"
+    (refresh)="refreshAll()"
+    (save)="save()"
+    (cancelEdit)="cancelEdit()"
+    (editRecord)="edit($event)"
+    (removeRecord)="remove($event)"
+  />
+}
