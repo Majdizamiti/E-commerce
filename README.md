@@ -11,11 +11,11 @@ It now provides:
 
 ## Repository Contents
 
-- Domain models: `src/main/java/com/Shadows/SpringZ/model`
-- Repositories: `src/main/java/com/Shadows/SpringZ/repository`
-- Services: `src/main/java/com/Shadows/SpringZ/service`
-- JSON API controllers: `src/main/java/com/Shadows/SpringZ/api`
-- Security: `src/main/java/com/Shadows/SpringZ/security`
+- Domain models: `src/main/java/com/majdi/SpringZ/model`
+- Repositories: `src/main/java/com/majdi/SpringZ/repository`
+- Services: `src/main/java/com/majdi/SpringZ/service`
+- JSON API controllers: `src/main/java/com/majdi/SpringZ/api`
+- Security: `src/main/java/com/majdi/SpringZ/security`
 - Postman collection: `postman/SpringZ_API.postman_collection.json`
 
 The previous Thymeleaf MVC controllers and templates were removed. The UI should be handled by Angular.
